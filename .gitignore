@@ -30,3 +30,13 @@ data/task2/processed/cnn/test/
 # Large Task 1 model checkpoints
 results/task1/task1_finetuned_3ep_best_model.pt
 results/task1/task1_finetuned_best_model.pt
+
+# Task 3 - MagnaTagATune large dataset files
+data/task3/audio/
+data/task3/*.zip
+data/task3/*.zip.*
+data/task3/processed/
+
+# Task 3 large model checkpoints
+results/task3/*.pt
+results/task3/*.pth
