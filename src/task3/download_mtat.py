@@ -79,10 +79,19 @@ def main():
 
     print("\nTesting ZIP integrity...")
 
-    subprocess.run(
+    result = subprocess.run(
         ["unzip", "-t", str(combined_zip)],
-        check=True
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True
     )
+
+    if result.returncode != 0:
+        raise RuntimeError(
+            "ZIP integrity test failed:\n" + result.stderr
+        )
+
+    print("ZIP integrity check passed.")
 
     print("\nMagnaTagATune download completed successfully.")
 
