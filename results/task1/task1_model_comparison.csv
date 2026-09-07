@@ -1,0 +1,3 @@
+model,macro_f1,micro_f1
+Frozen DistilBERT + Linear,0.579302760549512,0.6128813559322034
+Lightly Fine-Tuned DistilBERT,0.621982169812904,0.6586169045005489

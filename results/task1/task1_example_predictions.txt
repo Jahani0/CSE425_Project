@@ -1,0 +1,74 @@
+EXAMPLE 1
+Caption:
+A male singer sings this passionate melody. The song is medium tempo with Latin percussion, guiro percussions, guitar rhythm, piano accompaniment and guitar rhythm. The song is romantic and spirited. The song is a Latin dance song with poor audio quality.
+
+True Tags:
+emotional, passionate, medium tempo, poor audio quality
+
+Predicted Tags:
+- medium tempo: 0.943
+- passionate: 0.926
+- emotional: 0.866
+- poor audio quality: 0.859
+
+======================================================================
+
+EXAMPLE 2
+Caption:
+A female vocalist sings this melodious harmony. The tempo is slow with a dulcet Harp accompaniment . The song is soft, mellow, meditative, angelic, celestial,mystical, dreamy and mellifluous. This song is a Catholic prayer or salutation.
+
+True Tags:
+slow tempo
+
+Predicted Tags:
+- slow tempo: 0.815
+
+======================================================================
+
+EXAMPLE 3
+Caption:
+Someone is playing a melody on an electric organ in a minor key. An acoustic drum is playing a simple groove with single hits on the ride. An e-bass is playing the root note of the melody accompanied by a clean e-guitar sound fingerpicking the chords. Then a deeper male voice starts singing. This song may be playing in a sad romantic movie scene.
+
+True Tags:
+amateur recording, acoustic drums, e-bass
+
+Predicted Tags:
+- e-bass: 0.912
+- uptempo: 0.869
+- piano: 0.828
+- acoustic drums: 0.812
+- amateur recording: 0.782
+- acoustic guitar: 0.758
+
+======================================================================
+
+EXAMPLE 4
+Caption:
+This jazz song is an instrumental song featuring a trombone playing the main melody. The trombone is accompanied by a piano playing chords using jazz rhythms. The tone changes at the end to an uplifting mood. There is no percussion in this song. This song can be used in a highway driving scene in a movie.
+
+True Tags:
+instrumental, piano, moderate tempo
+
+Predicted Tags:
+- moderate tempo: 0.936
+- instrumental: 0.874
+- male voice: 0.871
+- piano: 0.791
+
+======================================================================
+
+EXAMPLE 5
+Caption:
+This audio contains digital drums with an open hi hat. A distorted e-guitar and an e-bass are both playing the same melody in the lower register. A synth pluck is playing a simple repeating rhythmic melody on top. You can hear the sound of glass breaking. This song may be playing at a live festival.
+
+True Tags:
+energetic, e-bass
+
+Predicted Tags:
+- uptempo: 0.931
+- e-bass: 0.882
+- amateur recording: 0.833
+- acoustic drums: 0.727
+
+======================================================================
+

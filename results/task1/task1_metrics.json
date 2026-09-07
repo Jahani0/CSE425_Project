@@ -1,0 +1,13 @@
+{
+    "model": "distilbert-base-uncased",
+    "bert_mode": "frozen",
+    "classification_head": "linear",
+    "number_of_labels": 30,
+    "threshold": 0.5,
+    "epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "test_loss": 0.585747514487806,
+    "test_macro_f1": 0.5115395248965707,
+    "test_micro_f1": 0.5261910405309315
+}

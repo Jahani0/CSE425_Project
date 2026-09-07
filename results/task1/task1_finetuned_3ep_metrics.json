@@ -1,0 +1,14 @@
+{
+    "model": "distilbert-base-uncased",
+    "training_mode": "last_distilbert_layer_plus_linear_head",
+    "epochs": 3,
+    "batch_size": 8,
+    "max_length": 96,
+    "bert_learning_rate": 1e-05,
+    "head_learning_rate": 0.0005,
+    "best_threshold": 0.8400000000000005,
+    "validation_macro_f1": 0.642188127795184,
+    "test_loss": 0.4749606023377317,
+    "test_macro_f1": 0.6493397842323858,
+    "test_micro_f1": 0.6855879100626613
+}

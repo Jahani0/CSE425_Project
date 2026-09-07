@@ -1,0 +1,27 @@
+{
+    "sample_rate": 22050,
+    "track_seconds": 30,
+    "segment_seconds": 5,
+    "nodes_per_graph": 6,
+    "mfcc_features": 20,
+    "chroma_features": 12,
+    "node_feature_dimension": 32,
+    "similarity_metric": "cosine",
+    "similarity_feature": "mean_chroma",
+    "tau": 0.9942,
+    "temporal_edges": "bidirectional",
+    "similarity_edges": "bidirectional_non_adjacent",
+    "train_graphs": 699,
+    "validation_graphs": 150,
+    "test_graphs": 150,
+    "train_failures": [
+        {
+            "filepath": "/kaggle/input/datasets/andradaolteanu/gtzan-dataset-music-genre-classification/Data/genres_original/jazz/jazz.00054.wav",
+            "filename": "jazz.00054.wav",
+            "genre": "jazz",
+            "error": ""
+        }
+    ],
+    "validation_failures": [],
+    "test_failures": []
+}

@@ -1,0 +1,6 @@
+{
+    "best_validation_threshold": 0.72,
+    "best_validation_macro_f1": 0.573022876870875,
+    "test_macro_f1": 0.579302760549512,
+    "test_micro_f1": 0.6128813559322034
+}

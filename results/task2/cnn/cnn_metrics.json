@@ -1,0 +1,13 @@
+{
+    "model": "CNN_logmel",
+    "dataset": "GTZAN",
+    "n_mels": 128,
+    "time_frames": 256,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "best_validation_macro_f1": 0.6915514592933948,
+    "test_loss": 1.2536887741088867,
+    "test_accuracy": 0.6333333333333333,
+    "test_macro_f1": 0.6203859477628578,
+    "test_micro_f1": 0.6333333333333333
+}
