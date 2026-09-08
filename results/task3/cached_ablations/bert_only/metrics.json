@@ -1,0 +1,15 @@
+{
+  "model": "bert_only",
+  "best_epoch": 18,
+  "validation_threshold": 0.7500000000000001,
+  "validation": {
+    "macro_f1": 0.4240913413390879,
+    "micro_f1": 0.47840703387638994,
+    "mean_auc_pr": 0.41464582068330663
+  },
+  "test": {
+    "macro_f1": 0.41236007870702146,
+    "micro_f1": 0.45135766948390577,
+    "mean_auc_pr": 0.39372642263481616
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "model": "early_concat",
+  "best_epoch": 30,
+  "validation_threshold": 0.8,
+  "validation": {
+    "macro_f1": 0.4848591913188583,
+    "micro_f1": 0.5461783439490446,
+    "mean_auc_pr": 0.4912982172160836
+  },
+  "test": {
+    "macro_f1": 0.4798851884995422,
+    "micro_f1": 0.5224453369031682,
+    "mean_auc_pr": 0.4789372208131309
+  }
+}
