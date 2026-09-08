@@ -1,0 +1,26 @@
+{
+  "num_samples": 19476,
+  "max_length": 32,
+  "bert_dimension": 768,
+  "gnn_dimension": 64,
+  "input_ids_shape": [
+    19476,
+    32
+  ],
+  "attention_mask_shape": [
+    19476,
+    32
+  ],
+  "bert_cls_shape": [
+    19476,
+    768
+  ],
+  "gnn_embedding_shape": [
+    19476,
+    64
+  ],
+  "bert_cache_dtype": "float16",
+  "gnn_cache_dtype": "float16",
+  "task1_checkpoint": "task1_finetuned_3ep_best_model.pt",
+  "task2_checkpoint": "graphsage_best.pt"
+}
