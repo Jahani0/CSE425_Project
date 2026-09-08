@@ -666,3 +666,55 @@ Task 2 GraphSAGE results are taken from:
 Task 2 CNN results are taken from:
 
 `results/task2/cnn/cnn_metrics.json`
+
+## Consolidated Results
+
+For convenient submission review, the repository contains a consolidated
+results layer in addition to the original task-specific experiment folders.
+
+### Metrics
+
+The file `results/metrics.json` summarizes the baseline and final metrics
+for Tasks 1, 2, and 3.
+
+The original experiment-specific metric files remain under:
+
+- `results/task1/`
+- `results/task2/`
+- `results/task3/`
+
+### Final plots
+
+Presentation-ready copies of the main plots are organized under:
+
+- `results/plots/task1/`
+- `results/plots/task2/`
+- `results/plots/task3/`
+
+Task 1 contains four selected plots:
+
+- `task1_f1_curve.png`
+- `task1_finetuned_3ep_f1_curve.png`
+- `task1_loss_curve.png`
+- `task1_threshold_curve.png`
+
+Task 2 contains:
+
+- `task2_model_comparison.png`
+- `graphsage_confusion_matrix.png`
+- `cnn_confusion_matrix.png`
+
+Task 3 contains:
+
+- `final_model_comparison.png`
+- `tsne_genre.png`
+- `tsne_mood.png`
+
+These files are convenient copies for report writing, demonstration,
+and grading. The original plots remain in their task-specific folders.
+
+Task 3 qualitative classification and attention case studies remain under
+`results/task3/cross_attention/case_studies/`.
+
+The optional contrastive retrieval task was not implemented, so no
+`retrieval_examples/` folder is presented as a completed result.

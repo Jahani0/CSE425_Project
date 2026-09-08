@@ -1,0 +1,79 @@
+{
+  "project": "GNN-Based BERT for Understanding Context from Music",
+  "metric_note": "This file is a consolidated summary. Original experiment-specific metric files remain inside results/task1, results/task2, and results/task3.",
+  "task1": {
+    "dataset": "MusicCaps",
+    "num_samples": 5521,
+    "num_labels": 30,
+    "fixed_threshold_baseline": {
+      "source_file": "results/task1/task1_metrics.json",
+      "macro_f1": 0.5115395248965707,
+      "micro_f1": 0.5261910405309315
+    },
+    "frozen_distilbert_tuned": {
+      "source_file": "results/task1/task1_tuned_metrics.json",
+      "validation_selected_threshold": 0.72,
+      "test_macro_f1": 0.579302760549512,
+      "test_micro_f1": 0.6128813559322034
+    },
+    "final_partial_finetuning_3epochs": {
+      "source_file": "results/task1/task1_finetuned_3ep_metrics.json",
+      "training_mode": "last_distilbert_layer_plus_linear_head",
+      "epochs": 3,
+      "validation_selected_threshold": 0.8400000000000005,
+      "test_macro_f1": 0.6493397842323858,
+      "test_micro_f1": 0.6855879100626613
+    }
+  },
+  "task2": {
+    "dataset": "GTZAN",
+    "usable_tracks": 999,
+    "num_classes": 10,
+    "graphsage": {
+      "source_file": "results/task2/graphsage/graphsage_metrics.json",
+      "test_accuracy": 0.58,
+      "test_macro_f1": 0.5712907848433468,
+      "test_micro_f1": 0.58
+    },
+    "cnn_logmel": {
+      "source_file": "results/task2/cnn/cnn_metrics.json",
+      "test_accuracy": 0.6333333333333333,
+      "test_macro_f1": 0.6203859477628578,
+      "test_micro_f1": 0.6333333333333333
+    }
+  },
+  "task3": {
+    "dataset": "MagnaTagATune",
+    "num_samples": 19476,
+    "num_labels": 17,
+    "split": {
+      "train": 14137,
+      "validation": 1383,
+      "test": 3956
+    },
+    "threshold_strategy": "Per-label thresholds selected using validation data only.",
+    "source_file": "results/task3/final_model_comparison.csv",
+    "models": {
+      "bert_only": {
+        "macro_f1": 0.4163481069624928,
+        "micro_f1": 0.4663561076604555,
+        "mean_auc_pr": 0.3937264226348161
+      },
+      "gnn_only": {
+        "macro_f1": 0.3394208379432076,
+        "micro_f1": 0.3732801595214357,
+        "mean_auc_pr": 0.3062839047039636
+      },
+      "early_concatenation": {
+        "macro_f1": 0.4897060652659452,
+        "micro_f1": 0.5376741063936902,
+        "mean_auc_pr": 0.4789372208131309
+      },
+      "cross_attention_gnn_bert": {
+        "macro_f1": 0.5099003628877542,
+        "micro_f1": 0.5531502991904259,
+        "mean_auc_pr": 0.5043042324792463
+      }
+    }
+  }
+}
