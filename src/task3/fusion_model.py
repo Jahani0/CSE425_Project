@@ -12,7 +12,8 @@ BERT_DIM = 768
 GNN_DIM = 64
 NUM_LABELS = 17
 
-ATTENTION_DIM = 128
+ATTENTION_DIM = 256
+FUSION_HIDDEN_DIM = 256
 
 
 # ============================================================
@@ -20,15 +21,6 @@ ATTENTION_DIM = 128
 # ============================================================
 
 class BERTOnlyClassifier(nn.Module):
-    """
-    Task 3 BERT-only ablation.
-
-    Input:
-        t = BERT sequence representation [B, 768]
-
-    Output:
-        logits [B, 17]
-    """
 
     def __init__(
         self,
@@ -37,9 +29,7 @@ class BERTOnlyClassifier(nn.Module):
     ):
         super().__init__()
 
-        self.dropout = nn.Dropout(
-            dropout
-        )
+        self.dropout = nn.Dropout(dropout)
 
         self.classifier = nn.Linear(
             BERT_DIM,
@@ -50,15 +40,11 @@ class BERTOnlyClassifier(nn.Module):
         self,
         cls_embedding
     ):
-        x = self.dropout(
-            cls_embedding
+        return self.classifier(
+            self.dropout(
+                cls_embedding
+            )
         )
-
-        logits = self.classifier(
-            x
-        )
-
-        return logits
 
 
 # ============================================================
@@ -66,15 +52,6 @@ class BERTOnlyClassifier(nn.Module):
 # ============================================================
 
 class GNNOnlyClassifier(nn.Module):
-    """
-    Task 3 GNN-only ablation.
-
-    Input:
-        g = graph embedding [B, 64]
-
-    Output:
-        logits [B, 17]
-    """
 
     def __init__(
         self,
@@ -83,9 +60,7 @@ class GNNOnlyClassifier(nn.Module):
     ):
         super().__init__()
 
-        self.dropout = nn.Dropout(
-            dropout
-        )
+        self.dropout = nn.Dropout(dropout)
 
         self.classifier = nn.Linear(
             GNN_DIM,
@@ -96,15 +71,11 @@ class GNNOnlyClassifier(nn.Module):
         self,
         graph_embedding
     ):
-        x = self.dropout(
-            graph_embedding
+        return self.classifier(
+            self.dropout(
+                graph_embedding
+            )
         )
-
-        logits = self.classifier(
-            x
-        )
-
-        return logits
 
 
 # ============================================================
@@ -112,16 +83,6 @@ class GNNOnlyClassifier(nn.Module):
 # ============================================================
 
 class EarlyConcatClassifier(nn.Module):
-    """
-    Early-fusion ablation.
-
-        z = CONCAT(g, t)
-
-    g : [B, 64]
-    t : [B, 768]
-
-    z : [B, 832]
-    """
 
     def __init__(
         self,
@@ -131,13 +92,10 @@ class EarlyConcatClassifier(nn.Module):
         super().__init__()
 
         self.fusion_dim = (
-            GNN_DIM
-            + BERT_DIM
+            GNN_DIM + BERT_DIM
         )
 
-        self.dropout = nn.Dropout(
-            dropout
-        )
+        self.dropout = nn.Dropout(dropout)
 
         self.classifier = nn.Linear(
             self.fusion_dim,
@@ -150,10 +108,11 @@ class EarlyConcatClassifier(nn.Module):
         cls_embedding,
         return_embedding=False,
     ):
+
         z = torch.cat(
             [
                 graph_embedding,
-                cls_embedding,
+                cls_embedding
             ],
             dim=-1
         )
@@ -169,74 +128,75 @@ class EarlyConcatClassifier(nn.Module):
 
 
 # ============================================================
-# 4. Cross-attention fusion
+# 4. Final Cross-Attention GNN-BERT Fusion
 # ============================================================
 
 class CrossAttentionFusion(nn.Module):
     """
-    Recommended Task 3 fusion.
-
-    Project equation:
+    Final Task 3 cross-attention architecture.
 
         Q = g W_Q
         K = H_text W_K
 
-        A = softmax(
-            Q K^T / sqrt(d)
-        )
+        A = softmax(QK^T / sqrt(d))
 
         attended_text = A H_text
 
-        z = CONCAT(
-            g,
-            attended_text
-        )
+        z = CONCAT(g, attended_text)
 
-        y_hat = sigmoid(Wz + b)
-
-    During training this module returns raw logits.
-    BCEWithLogitsLoss applies the sigmoid internally
-    in a numerically stable way.
+        z
+        -> LayerNorm
+        -> Linear(832, 256)
+        -> GELU
+        -> Dropout
+        -> Linear(256, num_labels)
     """
 
     def __init__(
         self,
         num_labels=NUM_LABELS,
         attention_dim=ATTENTION_DIM,
-        dropout=0.30,
+        hidden_dim=FUSION_HIDDEN_DIM,
+        dropout=0.20,
     ):
         super().__init__()
 
-        self.attention_dim = (
-            attention_dim
-        )
+        self.attention_dim = attention_dim
 
-        # g: 64 -> attention query
+        # Graph embedding -> query
         self.query_projection = nn.Linear(
             GNN_DIM,
             attention_dim
         )
 
-        # H_text: 768 -> attention keys
+        # BERT token representations -> keys
         self.key_projection = nn.Linear(
             BERT_DIM,
             attention_dim
         )
 
-        # Final representation:
-        # graph 64 + attended original BERT 768
+        # g (64) + attended BERT (768)
         self.fusion_dim = (
-            GNN_DIM
-            + BERT_DIM
+            GNN_DIM + BERT_DIM
         )
 
-        self.dropout = nn.Dropout(
-            dropout
+        self.norm = nn.LayerNorm(
+            self.fusion_dim
         )
 
-        self.classifier = nn.Linear(
-            self.fusion_dim,
-            num_labels
+        self.classifier = nn.Sequential(
+            nn.Linear(
+                self.fusion_dim,
+                hidden_dim
+            ),
+            nn.GELU(),
+            nn.Dropout(
+                dropout
+            ),
+            nn.Linear(
+                hidden_dim,
+                num_labels
+            )
         )
 
     def forward(
@@ -246,44 +206,29 @@ class CrossAttentionFusion(nn.Module):
         attention_mask=None,
         return_details=False,
     ):
-        """
-        Args
-        ----
-        graph_embedding:
-            [B, 64]
-
-        token_hidden:
-            [B, L, 768]
-
-        attention_mask:
-            [B, L]
-            1 = real token
-            0 = padding token
-        """
 
         # ----------------------------------------------------
-        # Query
+        # Q = g W_Q
         # ----------------------------------------------------
 
         query = self.query_projection(
             graph_embedding
-        )
+        ).unsqueeze(1)
 
-        # [B, 1, d]
-        query = query.unsqueeze(1)
+        # [B, 1, attention_dim]
 
         # ----------------------------------------------------
-        # Keys
+        # K = H_text W_K
         # ----------------------------------------------------
 
         keys = self.key_projection(
             token_hidden
         )
 
-        # [B, L, d]
+        # [B, L, attention_dim]
 
         # ----------------------------------------------------
-        # Scaled dot-product attention
+        # A = softmax(QK^T / sqrt(d))
         # ----------------------------------------------------
 
         scores = torch.bmm(
@@ -297,12 +242,6 @@ class CrossAttentionFusion(nn.Module):
                 self.attention_dim
             )
         )
-
-        # scores: [B, 1, L]
-
-        # ----------------------------------------------------
-        # Ignore padded BERT tokens
-        # ----------------------------------------------------
 
         if attention_mask is not None:
 
@@ -319,57 +258,50 @@ class CrossAttentionFusion(nn.Module):
                 ).min
             )
 
-        attention_weights = (
-            torch.softmax(
-                scores,
-                dim=-1
-            )
+        attention_weights = torch.softmax(
+            scores,
+            dim=-1
         )
 
         # ----------------------------------------------------
-        # A H_text
-        #
-        # Important:
-        # use ORIGINAL 768-D BERT token embeddings here,
-        # matching the project equation.
+        # attended_text = A H_text
         # ----------------------------------------------------
 
         attended_text = torch.bmm(
             attention_weights,
             token_hidden
-        )
-
-        attended_text = (
-            attended_text.squeeze(1)
-        )
-
-        # [B, 768]
+        ).squeeze(1)
 
         # ----------------------------------------------------
-        # z = CONCAT(g, AH_text)
+        # z = CONCAT(g, attended_text)
         # ----------------------------------------------------
 
         z = torch.cat(
             [
                 graph_embedding,
-                attended_text,
+                attended_text
             ],
             dim=-1
         )
 
-        # [B, 832]
+        normalized_z = self.norm(z)
 
         logits = self.classifier(
-            self.dropout(z)
+            normalized_z
         )
 
         if return_details:
 
             return {
-                "logits": logits,
-                "fusion_embedding": z,
+                "logits":
+                    logits,
+
+                "fusion_embedding":
+                    z,
+
                 "attention_weights":
                     attention_weights.squeeze(1),
+
                 "attended_text":
                     attended_text,
             }

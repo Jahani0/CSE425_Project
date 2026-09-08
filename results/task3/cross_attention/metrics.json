@@ -1,13 +1,17 @@
 {
   "model": "cross_attention",
-  "training": {
-    "stage1": "frozen BERT + frozen GNN",
-    "stage2": "full GNN + last DistilBERT layer + fusion"
+  "architecture": {
+    "attention_dim": 256,
+    "fusion_dim": 832,
+    "hidden_dim": 256,
+    "dropout": 0.2,
+    "classification_head": "LayerNorm -> Linear(832,256) -> GELU -> Dropout -> Linear(256,17)"
   },
+  "best_validation_macro_f1": 0.485687390851493,
   "validation_threshold": 0.8500000000000001,
   "test": {
-    "macro_f1": 0.48065664680079734,
-    "micro_f1": 0.5231880033324077,
-    "mean_auc_pr": 0.4975914799839946
+    "macro_f1": 0.4834023422090039,
+    "micro_f1": 0.5261330761812922,
+    "mean_auc_pr": 0.504294697057871
   }
 }

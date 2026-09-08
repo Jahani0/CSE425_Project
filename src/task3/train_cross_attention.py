@@ -254,8 +254,9 @@ class Task3CrossAttentionModel(nn.Module):
         self.fusion = (
             CrossAttentionFusion(
                 num_labels=num_labels,
-                attention_dim=128,
-                dropout=DROPOUT,
+                attention_dim=256,
+                hidden_dim=256,
+                dropout=0.20,
             )
         )
 
