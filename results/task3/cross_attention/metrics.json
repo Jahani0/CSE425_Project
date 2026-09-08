@@ -13,5 +13,11 @@
     "macro_f1": 0.4834023422090039,
     "micro_f1": 0.5261330761812922,
     "mean_auc_pr": 0.504294697057871
+  },
+  "final_evaluation": {
+    "threshold_strategy": "per-label thresholds tuned on validation set only",
+    "test_macro_f1": 0.5099003628877542,
+    "test_micro_f1": 0.5531502991904259,
+    "test_mean_auc_pr": 0.5043042324792463
   }
 }
