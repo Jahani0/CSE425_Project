@@ -1,0 +1,158 @@
+project:
+  name: "GNN-Based BERT for Understanding Context from Music"
+  course: "CSE425"
+  random_seed: 42
+
+task1:
+  dataset: "MusicCaps"
+  total_samples: 5521
+  num_labels: 30
+
+  text_encoder:
+    model: "distilbert-base-uncased"
+    hidden_dimension: 768
+    transformer_layers: 6
+
+  final_training:
+    epochs: 3
+    training_mode: "last_distilbert_layer_plus_linear_head"
+    validation_threshold: 0.84
+
+  final_test_metrics:
+    macro_f1: 0.6493397842323858
+    micro_f1: 0.6855879100626613
+
+  frozen_baseline:
+    macro_f1: 0.579302760549512
+    micro_f1: 0.6128813559322034
+
+
+task2:
+  dataset: "GTZAN"
+  usable_tracks: 999
+
+  split:
+    train: 699
+    validation: 150
+    test: 150
+
+  audio:
+    sample_rate: 22050
+    segment_seconds: 5
+    nodes_per_graph: 6
+
+  node_features:
+    mfcc: 20
+    chroma: 12
+    total_dimension: 32
+
+  graph_edges:
+    temporal: true
+    nonadjacent_chroma_similarity: true
+
+  graphsage:
+    input_dimension: 32
+    hidden_dimension: 64
+    output_embedding_dimension: 64
+    dropout: 0.30
+
+  graphsage_test_metrics:
+    accuracy: 0.58
+    macro_f1: 0.5712907848433468
+    micro_f1: 0.58
+
+  cnn_test_metrics:
+    accuracy: 0.6333333333333333
+    macro_f1: 0.6203859477628578
+    micro_f1: 0.6333333333333333
+
+
+task3:
+  dataset: "MagnaTagATune"
+
+  split:
+    train: 14137
+    validation: 1383
+    test: 3956
+    total: 19476
+
+  targets:
+    num_labels: 17
+
+    genre:
+      - classical
+      - techno
+      - electronic
+      - rock
+      - ambient
+      - opera
+      - pop
+      - new age
+      - dance
+      - country
+      - metal
+
+    mood_context:
+      - slow
+      - fast
+      - quiet
+      - loud
+      - soft
+      - weird
+
+  audio_graph:
+    sample_rate: 22050
+    duration_seconds: 30
+    segment_seconds: 5
+    nodes_per_graph: 6
+    node_feature_dimension: 32
+    similarity_threshold: 0.9914888739585876
+
+  bert_encoder:
+    model: "distilbert-base-uncased"
+    token_hidden_dimension: 768
+    max_length: 32
+
+  gnn_encoder:
+    architecture: "GraphSAGE"
+    graph_embedding_dimension: 64
+
+  cross_attention:
+    attention_dimension: 256
+    fusion_dimension: 832
+    classifier_hidden_dimension: 256
+    dropout: 0.20
+
+  training:
+    stage1:
+      bert_frozen: true
+      gnn_frozen: true
+      fusion_learning_rate: 0.001
+
+    stage2:
+      bert_last_layer_unfrozen: true
+      gnn_unfrozen: true
+      fusion_learning_rate: 0.0003
+      gnn_learning_rate: 0.0001
+      bert_learning_rate: 0.00002
+
+  final_test_metrics:
+    threshold_strategy: "per-label thresholds selected on validation only"
+    macro_f1: 0.509900
+    micro_f1: 0.553150
+    mean_auc_pr: 0.504304
+
+
+paths:
+  task1_source: "src/task1"
+  task2_source: "src/task2"
+  task3_source: "src/task3"
+
+  task3_graph_samples: "data/task3/graph_samples"
+  demo_notebook: "notebooks/demo_context.ipynb"
+
+  task1_results: "results/task1"
+  task2_results: "results/task2"
+  task3_results: "results/task3"
+
+  final_report: "report/final_report.pdf"

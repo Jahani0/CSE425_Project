@@ -1,0 +1,21 @@
+graph_file,split,dataset_index,clip_id,num_nodes,num_edges,positive_labels
+graph_01.json,train,4,29,6,5,classical
+graph_02.json,train,2230,6582,6,5,opera
+graph_03.json,train,4401,13091,6,5,ambient
+graph_04.json,train,6514,19353,6,9,ambient; new age; quiet
+graph_05.json,train,8663,25699,6,5,classical
+graph_06.json,train,10669,31586,6,5,ambient; slow
+graph_07.json,train,12786,37819,6,11,techno; rock; metal; fast; loud
+graph_08.json,train,14983,44352,6,5,classical; slow
+graph_09.json,train,17266,51158,6,7,techno; new age
+graph_10.json,train,19475,58915,6,5,classical; slow
+graph_11.json,val,74,198,6,7,rock
+graph_12.json,val,4624,13679,6,5,slow
+graph_13.json,val,9401,27905,6,6,rock; metal
+graph_14.json,val,15072,44645,6,5,classical
+graph_15.json,val,19447,58737,6,5,classical; slow
+graph_16.json,test,0,2,6,5,classical; opera
+graph_17.json,test,4975,14689,6,5,classical; soft
+graph_18.json,test,10038,29708,6,15,techno; dance; fast
+graph_19.json,test,14958,44262,6,5,classical
+graph_20.json,test,19456,58801,6,5,ambient; slow; quiet; soft; weird
