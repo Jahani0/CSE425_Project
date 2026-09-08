@@ -1,0 +1,13 @@
+{
+  "model": "cross_attention",
+  "training": {
+    "stage1": "frozen BERT + frozen GNN",
+    "stage2": "full GNN + last DistilBERT layer + fusion"
+  },
+  "validation_threshold": 0.8500000000000001,
+  "test": {
+    "macro_f1": 0.48065664680079734,
+    "micro_f1": 0.5231880033324077,
+    "mean_auc_pr": 0.4975914799839946
+  }
+}
